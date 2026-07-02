@@ -1,9 +1,5 @@
 # Simple Banking App
-
-Ứng dụng ngân hàng đơn giản — đề bài thực tập Fullstack.
-**Stack:** NestJS · ReactJS · PostgreSQL · TypeORM
-
-> Kế hoạch thực hiện chi tiết: [KE_HOACH_THUC_HIEN.md](./KE_HOACH_THUC_HIEN.md)
+RM
 
 ## Cấu trúc
 
@@ -42,4 +38,3 @@ npm install
 npm run dev             # http://localhost:5173
 ```
 
-> README đầy đủ (seed data, tài khoản test, sequence diagram) sẽ hoàn thiện ở giai đoạn cuối theo kế hoạch.
