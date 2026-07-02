@@ -1,0 +1,30 @@
+import { create } from 'zustand'
+import { persist } from 'zustand/middleware'
+
+export interface AuthUser {
+  id: string
+  fullName: string
+  email: string
+  role: 'customer' | 'admin'
+}
+
+interface AuthState {
+  token: string | null
+  user: AuthUser | null
+  setAuth: (token: string, user: AuthUser) => void
+  logout: () => void
+}
+
+// Zustand cho client state (auth): nhỏ, toàn cục, không boilerplate.
+// persist -> localStorage để giữ phiên khi refresh trang.
+export const useAuthStore = create<AuthState>()(
+  persist(
+    (set) => ({
+      token: null,
+      user: null,
+      setAuth: (token, user) => set({ token, user }),
+      logout: () => set({ token: null, user: null }),
+    }),
+    { name: 'banking-auth' },
+  ),
+)
